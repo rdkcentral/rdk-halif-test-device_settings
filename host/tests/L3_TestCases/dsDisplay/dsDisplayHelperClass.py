@@ -77,9 +77,9 @@ class dsDisplayHelperClass(utHelperClass):
             self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
         else:
             self.profile_type = self.cpe.get("profile_type")
-            self.moduleConfigProfileFile = os.path.join(dir_path,"../../",deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
+            self.moduleConfigProfileFile = os.path.join(dir_path,"../../../",deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
             self.targetWorkspace = self.cpe.get("target_directory")
-            self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self._moduleName)
 
     def extractMonitorName(self, edid_data):
         """

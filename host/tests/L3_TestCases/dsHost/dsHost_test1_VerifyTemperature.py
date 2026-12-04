@@ -51,6 +51,7 @@ class dsHost_test1_VerifyTemperature(utHelperClass):
         self.rackDevice = "dut"
         self.qcID = '1'
         self.testsuite  = "L3 dsHost"
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
 
         
         super().__init__(self.testName, self.qcID, log)
@@ -66,9 +67,15 @@ class dsHost_test1_VerifyTemperature(utHelperClass):
 
         # Get path to device profile file
         deviceTestSetup = self.cpe.get("test")
-        self.moduleConfigProfileFile = os.path.join(dir_path, deviceTestSetup.get("profile"))
-        self.targetWorkspace = self.cpe.get("target_directory")
-        self.targetWorkspace = os.path.join(self.targetWorkspace, self.moduleName)
+        if not self.is_unified:
+            self.moduleConfigProfileFile = os.path.join(dir_path, deviceTestSetup.get("profile"))
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace, self.moduleName)
+        else:
+            self.profile_type = self.cpe.get("profile_type")
+            self.moduleConfigProfileFile = os.path.join(dir_path, "../../../", deviceTestSetup.get("profile")).replace("{profile_type}", self.profile_type)
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace, self._moduleName)
 
     def testFunction(self):
         """This function will test the get cpu tempature functionality

@@ -78,9 +78,9 @@ class dsCompositeInHelperClass(utHelperClass):
 
         else:
             self.profile_type = self.cpe.get("profile_type")
-            self.deviceProfile = os.path.join(dir_path,"../../",deviceTestSetup.get("profile")).replace("{profile_type}", self.profile_type)
+            self.deviceProfile = os.path.join(dir_path,"../../../",deviceTestSetup.get("profile")).replace("{profile_type}", self.profile_type)
             self.targetWorkspace = self.cpe.get("target_directory")
-            self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self._moduleName)
 
     def testPrepareFunction(self):
         """

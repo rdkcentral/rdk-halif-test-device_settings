@@ -69,9 +69,9 @@ class dsFPDHelperClass(utHelperClass):
             self.targetPath = os.path.join(self.targetPath,self.moduleName)
         else:
             self.profile_type = self.cpe.get("profile_type")
-            self.moduleConfigProfileFile = os.path.join(dir_path,"../../",self.deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
+            self.moduleConfigProfileFile = os.path.join(dir_path,"../../../",self.deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
             self.targetPath = self.cpe.get("target_directory")
-            self.targetPath = os.path.join(self.targetPath,self.moduleName)
+            self.targetPath = os.path.join(self.targetPath,self._moduleName)
 
     #TODO: Current version supports only manual verification.
     def testVerifyIndicator(self, indicator, state, manual=False):
