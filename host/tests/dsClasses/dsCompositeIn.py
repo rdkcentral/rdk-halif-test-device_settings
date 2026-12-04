@@ -79,7 +79,7 @@ class dsCompositeInClass():
                 else:
                     filesPath = os.path.join(dir_path, artifact)
 
-                self.utils.rsync(self.testSession, filesPath, targetWorkspace
+                self.utils.rsync(self.testSession, filesPath, targetWorkspace)
 
             # Copy the profile file to the target
             self.utils.scpCopy(self.testSession, deviceProfilePath, targetWorkspace)
