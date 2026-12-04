@@ -60,12 +60,18 @@ class dsFPDHelperClass(utHelperClass):
 
          # Create user response Class
         self.testUserResponse = utUserResponse()
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
 
         # Get path to device profile file
-        self.moduleConfigProfileFile = os.path.join(dir_path, self.deviceTestSetup.get("profile"))
-
-        self.targetPath = self.cpe.get("target_directory")
-        self.targetPath = os.path.join(self.targetPath, self.moduleName)
+        if not self.is_unified:
+            self.moduleConfigProfileFile = os.path.join(dir_path,self.deviceTestSetup.get("profile"))
+            self.targetPath = self.cpe.get("target_directory")
+            self.targetPath = os.path.join(self.targetPath,self.moduleName)
+        else:
+            self.profile_type = self.cpe.get("profile_type")
+            self.moduleConfigProfileFile = os.path.join(dir_path,"../../",self.deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
+            self.targetPath = self.cpe.get("target_directory")
+            self.targetPath = os.path.join(self.targetPath,self.moduleName)
 
     #TODO: Current version supports only manual verification.
     def testVerifyIndicator(self, indicator, state, manual=False):

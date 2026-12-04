@@ -68,14 +68,22 @@ class dsVideoDeviceClass():
         Initializes the dsVideodevice class function.
         """
         self.moduleName = "dsVideoDevice"
-        self.testConfigFile =  os.path.join(dir_path, "dsVideoDevice_testConfig.yml")
-        self.testSuite  = testSuite
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
+        
+        self.testSuite = testSuite
+        self.deviceProfile = ConfigRead(moduleConfigProfileFile,self.moduleName)
+        profileOnTarget = os.path.join(targetWorkspace,os.path.basename(moduleConfigProfileFile))
 
-        self.deviceProfile = ConfigRead( moduleConfigProfileFile , self.moduleName)
+        if not self.is_unified:
+            self.testConfigFile = os.path.join(dir_path,"dsVideoDevice_testConfig.yml")
+            self.testConfig = ConfigRead(self.testConfigFile,self.moduleName)
+            self.testConfig.test.execute = (os.path.join(targetWorkspace, self.testConfig.test.execute) + f" -p {profileOnTarget}")
 
-        self.testConfig    = ConfigRead(self.testConfigFile, self.moduleName)
-        self.testConfig.test.execute = os.path.join(targetWorkspace, self.testConfig.test.execute)
-        self.testConfig.test.execute = self.testConfig.test.execute + f" -p {os.path.basename(moduleConfigProfileFile)}"
+        else:
+            self.testConfigFile = os.path.join(dir_path,"../../../../../","host/tests/TestCases/vts_l3_test_setup.yaml")
+            self.testConfig = ConfigRead(self.testConfigFile,"L3Tests")
+            self.testConfig.test.execute = (os.path.join(targetWorkspace, self.testConfig.test.execute) + f" -p {profileOnTarget}")
+        
         self.utMenu        = UTSuiteNavigatorClass(self.testConfig, None, session)
         self.testSession   = session
         self.devicePrefix = "VideoDevice"
@@ -84,8 +92,12 @@ class dsVideoDeviceClass():
 
         if copyArtifacts:
             for artifact in self.testConfig.test.artifacts:
-                filesPath = os.path.join(dir_path, artifact)
-                self.utils.rsync(self.testSession, filesPath, targetWorkspace)
+                if self.is_unified:
+                    filesPath = os.path.join(dir_path,"../../",artifact)
+                else:
+                    filesPath = os.path.join(dir_path,artifact)
+
+                self.utils.rsync(self.testSession,filesPath,targetWorkspace)
 
             # Copy the profile file to the target
             self.utils.scpCopy(self.testSession, moduleConfigProfileFile, targetWorkspace)

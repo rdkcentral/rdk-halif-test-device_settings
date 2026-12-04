@@ -82,13 +82,20 @@ class dsHdmiInHelperClass(utHelperClass):
 
         # User response interface for manual testing
         self.testUserResponse = utUserResponse()
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
 
         # Get path to device profile file
-        self.moduleConfigProfileFile = os.path.join(dir_path, deviceTestSetup.get("profile"))
-        self.moduleConfigProfile = ConfigRead( self.moduleConfigProfileFile , self.moduleName)
+        if not self.is_unified:
+            self.moduleConfigProfileFile = os.path.join(dir_path,deviceTestSetup.get("profile"))
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
+        else:
+            self.profile_type = self.cpe.get("profile_type")
+            self.moduleConfigProfileFile = os.path.join(dir_path,"../../",deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
 
-        self.targetWorkspace = self.cpe.get("target_directory")
-        self.targetWorkspace = os.path.join(self.targetWorkspace, self.moduleName)
+        self.moduleConfigProfile = ConfigRead(self.moduleConfigProfileFile,self.moduleName)
 
     #TODO: Current version supports only manual verification.
     def CheckDeviceStatus(self, manual=False, port_type:str=0):
@@ -129,3 +136,4 @@ class dsHdmiInHelperClass(utHelperClass):
     def testEndFunction(self, powerOff=True):
         # Clean up the dsHdmiIn instance
         del self.testdsHdmiIn
+
