@@ -74,13 +74,22 @@ class dsAudioHelperClass(utHelperClass):
 
          # Create user response Class
         self.testUserResponse = utUserResponse()
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
 
         # Get path to device profile file
-        self.moduleConfigProfileFile = os.path.join(dir_path, deviceTestSetup.get("profile"))
+        if not self.is_unified:
+            self.moduleConfigProfileFile = os.path.join(dir_path,deviceTestSetup.get("profile"))
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
 
-        self.targetWorkspace = self.cpe.get("target_directory")
-        self.targetWorkspace = os.path.join(self.targetWorkspace, self.moduleName)
+        else:
+            self.profile_type = self.cpe.get("profile_type")
+            self.moduleConfigProfileFile = os.path.join(dir_path,"../../../",deviceTestSetup.get("profile")).replace("{profile_type}",self.profile_type)
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self._moduleName)
+
         self.streamDownloadURL = deviceTestSetup.get("streams_download_url")
+
 
     def testDownloadAssets(self):
         """
@@ -164,3 +173,4 @@ class dsAudioHelperClass(utHelperClass):
     def testExceptionCleanUp (self):
         # Clean the assets downloaded to the device
         self.testCleanAssets()
+
