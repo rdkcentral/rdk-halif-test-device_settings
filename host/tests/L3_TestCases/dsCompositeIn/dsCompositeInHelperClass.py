@@ -66,12 +66,21 @@ class dsCompositeInHelperClass(utHelperClass):
 
          # Create user response Class
         self.testUserResponse = utUserResponse()
-
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
+        
         # Get path to device profile file
-        self.deviceProfile = os.path.join(dir_path, self.cpe.get("test").get("profile"))
+        deviceTestSetup = self.cpe.get("test")
 
-        self.targetWorkspace = self.cpe.get("target_directory")
-        self.targetWorkspace = os.path.join(self.targetWorkspace, self.moduleName)
+        if not self.is_unified:
+            self.deviceProfile = os.path.join(dir_path,deviceTestSetup.get("profile"))
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self.moduleName)
+
+        else:
+            self.profile_type = self.cpe.get("profile_type")
+            self.deviceProfile = os.path.join(dir_path,"../../../",deviceTestSetup.get("profile")).replace("{profile_type}", self.profile_type)
+            self.targetWorkspace = self.cpe.get("target_directory")
+            self.targetWorkspace = os.path.join(self.targetWorkspace,self._moduleName)
 
     def testPrepareFunction(self):
         """
@@ -94,3 +103,4 @@ class dsCompositeInHelperClass(utHelperClass):
     def testEndFunction(self, powerOff=True):
         # Clean up the dsCompositeIn instance
         del self.testdsCompositeIn
+

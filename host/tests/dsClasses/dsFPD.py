@@ -92,12 +92,21 @@ class dsFPDClass():
             None
         """
         self.moduleName     = "dsFPD"
-        self.testConfigFile =  dir_path + "/dsFPD_testConfig.yml"
-        self.testSuite      = testSuite
-        self.moduleConfig   = ConfigRead(moduleConfigProfileFile, self.moduleName)
-        self.testConfig     = ConfigRead(self.testConfigFile, self.moduleName)
-        self.testConfig.test.execute = os.path.join(targetPath, self.testConfig.test.execute)
-        self.testConfig.test.execute = self.testConfig.test.execute + f" -p {os.path.basename(moduleConfigProfileFile)}"
+        self.is_unified = os.getenv("VTS_EXEC_MODE") == "UNIFIED"
+        
+        self.testSuite = testSuite
+        self.moduleConfig = ConfigRead(moduleConfigProfileFile,self.moduleName)
+        profileOnTarget = os.path.join(targetPath,os.path.basename(moduleConfigProfileFile))
+
+        if not self.is_unified:
+            self.testConfigFile = os.path.join(dir_path,"dsFPD_testConfig.yml")
+            self.testConfig = ConfigRead(self.testConfigFile,self.moduleName)
+            self.testConfig.test.execute = (os.path.join(targetPath, self.testConfig.test.execute) + f" -p {profileOnTarget}")
+        else:
+            self.testConfigFile = os.path.join(dir_path,"../../../../../","host/tests/TestCases/vts_l3_test_setup.yaml")
+            self.testConfig = ConfigRead(self.testConfigFile,"L3Tests")
+            self.testConfig.test.execute = (os.path.join(targetPath, self.testConfig.test.execute) + f" -p {profileOnTarget}")
+        
         self.utMenu         = UTSuiteNavigatorClass(self.testConfig, None, session)
         self.testSession    = session
         self.utils          = utBaseUtils()
@@ -105,8 +114,12 @@ class dsFPDClass():
         if copyArtifacts:
             # download the binaries to execute.
             for artifact in self.testConfig.test.artifacts:
-                filesPath = os.path.join(dir_path, artifact)
-                self.utils.rsync(self.testSession, filesPath, targetPath)
+                if self.is_unified:
+                    filesPath = os.path.join(dir_path,"../../",artifact)
+                else:
+                    filesPath = os.path.join(dir_path,artifact)
+
+                self.utils.rsync(self.testSession,filesPath,targetPath)
 
             # Copy the profile file to the target
             self.utils.scpCopy(self.testSession, moduleConfigProfileFile, targetPath)
@@ -575,3 +588,4 @@ if __name__ == '__main__':
     test.terminate()
 
     shell.close()
+
