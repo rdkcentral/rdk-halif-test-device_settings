@@ -850,7 +850,7 @@ void test_l2_dsVideoPort_CheckColorDepthCapabilities_source(void)
         ret = dsColorDepthCapabilities(handle, &colorDepthCapability);
         UT_LOG_DEBUG("Return status: %d, Color Depth Capability: %u", ret, colorDepthCapability);
         UT_ASSERT_EQUAL(ret, dsERR_NONE);
-        UT_ASSERT_EQUAL(colorDepthCapability, dsDISPLAY_COLORDEPTH_8BIT);
+        UT_ASSERT_EQUAL(colorDepthCapability, gDSVideoPortConfiguration[port].colordepth_capabilities);
     } /* for (port) */
 
     UT_LOG_DEBUG("Invoking dsVideoPortTerm");
@@ -911,10 +911,19 @@ void test_l2_dsVideoPort_GetColorDepth(void)
         ret = dsDisplayInit();
         bool isConnected = false;
         ret = dsIsDisplayConnected(handle, &isConnected);
-        if(!isConnected) {
-            UT_ASSERT_EQUAL(color_depth, DS_VIDEO_PORT_DEFAULT_COLORDEPTH);
+        if (gSourceType == 1)
+        {
+            if (!isConnected)
+            {
+                UT_ASSERT_EQUAL(color_depth, DS_VIDEO_PORT_DEFAULT_COLORDEPTH);
+            }
+            else
+            {
+                UT_ASSERT_EQUAL(color_depth, gDSvideoPort_color_depth);
+            }
         }
-        else {
+        else
+        {
             UT_ASSERT_EQUAL(color_depth, gDSvideoPort_color_depth);
         }
         ret = dsDisplayTerm();

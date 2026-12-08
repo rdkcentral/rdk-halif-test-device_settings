@@ -256,6 +256,8 @@ dsVideoPort:
             #dsTV_RESOLUTION_2160p30      = 0x040000,  ///< 2160p30 Resolution
             #dsTV_RESOLUTION_2160p50      = 0x080000,  ///< 2160p50 Resolution
             #dsTV_RESOLUTION_2160p60      = 0x100000   ///< 2160p60 Resolution
+            #dsTV_RESOLUTION_2160p100     = 0x200000,  ///< 2160p100 Resolution
+            #dsTV_RESOLUTION_2160p120     = 0x400000   ///< 2160p120 Resolution
             Supported_tv_resolutions_capabilities: 0x1443F3 # OR-ed value of 480i | 480p | 576p50 | 720p | 720p50 | 1080i | 1080p | 1080p24 | 1080i50 | 2160p30 | 2160p60
 
             #dsHDRSTANDARD_NONE               = 0x0,   ///< When No video format is decoded
@@ -297,3 +299,11 @@ dsVideoPort:
             #dsDISPLAY_MATRIXCOEFFICIENT_eHDMI_FR_YCbCr   = 0x0C, ///< eHDMI Full Range YcbCr Matrix Coefficient
             #dsDISPLAY_MATRIXCOEFFICIENT_MAX              = 0xFF  ///< Out of range
             matrix_coefficients: 0x07 #BT_2020_CL
+            
+            # Color Depth Capabilities:
+            #dsDISPLAY_COLORDEPTH_UNKNOWN = 0x00, ///< Unknown color depth
+            #dsDISPLAY_COLORDEPTH_8BIT    = 0x01, ///< 8-bit color depth
+            #dsDISPLAY_COLORDEPTH_10BIT   = 0x02, ///< 10-bit color depth
+            #dsDISPLAY_COLORDEPTH_12BIT   = 0x04, ///< 12-bit color depth
+            #dsDISPLAY_COLORDEPTH_AUTO    = 0x08, ///< Automatic color depth
+            colordepth_capabilities: 0x01
