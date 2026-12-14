@@ -44,6 +44,15 @@ This document describes the VTS Level 3 Test scenarios and the execution process
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+Arrange the following equipment before starting the `dsDisplay` `L3` tests (Source only).
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|Pre-defined displays (TV/monitor) with `HDMI` cables|Connect/disconnect on each video port to verify display callbacks, `EDID`, `EDID` bytes and aspect ratio|test01 - test04|
+|`HDMI` analyzer|Verify the `AVI` content type, `AVI` scan information and `ALLM` mode|test05 - test07|
+
 ### Update Configuration Files
 
 #### Rack Configuration File

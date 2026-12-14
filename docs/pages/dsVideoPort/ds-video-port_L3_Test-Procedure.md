@@ -45,6 +45,15 @@ This document describes the L3 Test case Procedure Documentation for the Device 
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+Arrange the following equipment before starting the `dsVideoPort` `L3` tests (mostly Source).
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|TV/display connected to each supported video port, with the ability to power it off/on or unplug the `HDMI` cable (or an IP power switch)|Verify display connection, port enable/disable, `HDCP` callbacks and video content format callbacks|test1, test2, test5|
+|`AV`/`HDMI` analyzer|Verify the `HDCP` version, resolution (aspect ratio, `SS` mode, frame rate, scan mode), video content format/`HDR` mode, color depth and background color|test3, test4, test6 - test9|
+
 ### Update Configuration Files
 
 #### Rack Configuration File

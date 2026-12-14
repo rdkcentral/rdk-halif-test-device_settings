@@ -26,7 +26,7 @@ This document describes the L3 Low Level Test Specification and Procedure Docume
 ### References
 
 - `High Level Test Specification` - [ds-compositeIn-High-Level_TestSpec.md](ds-compositeIn-High-Level_TestSpec.md)
-
+- `External devices required for L3` - [Required External Devices](./ds-compositeIn-L3-TestProcedure.md#required-external-devices)
 - `HAL Interface file` - [dsCompositeIn Header 4.0.0](https://github.com/rdkcentral/rdk-halif-device_settings/blob/4.0.0/include/dsCompositeIn.h)
 
 

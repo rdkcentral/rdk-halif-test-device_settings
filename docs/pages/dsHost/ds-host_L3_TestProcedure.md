@@ -20,6 +20,14 @@
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+Arrange the following equipment before starting the `dsHost` `L3` tests.
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|Heat/cold chamber (or equivalent heat source)|Change the `DUT` temperature and verify the value returned by the CPU temperature `API`|test1|
+
 ### Update Configuration Files
 
 #### Rack Configuration File

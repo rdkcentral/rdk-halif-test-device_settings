@@ -30,6 +30,7 @@ This document describes the L3 Low Level Test Specification and Procedure Docume
 ### References
 
 - `High Level Test Specification` - [dsHdmiIn High Level TestSpec](ds-hdmi-in-High-Level_TestSpec.md)
+- `External devices required for L3` - [Required External Devices](./ds-hdmi-in_L3_Test-Procedure.md#required-external-devices)
 - `Interface header` - [dsHdmiIn HAL header](https://github.com/rdkcentral/rdk-halif-device_settings/blob/4.0.0/include/dsHdmiIn.h)
 
 ## Level 3 Test Cases High Level Overview
