@@ -4,6 +4,7 @@
 
 - [Acronyms, Terms and Abbreviations](#acronyms-terms-and-abbreviations)
 - [Setting Up Test Environment](#setting-up-test-environment)
+- [Required External Devices](#required-external-devices)
 - [Streams Required](#streams-required)
 - [Test Cases](#test-cases)
   - [dsAudio_L3_Runall_Sink.py](#dsaudio_l3_runall_sinkpy)
@@ -65,6 +66,18 @@
 ## Setting Up Test Environment
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
+
+## Required External Devices
+
+Most `dsAudio` `L3` test cases require the tester to listen to or measure the audio output of the `DUT`. Arrange the following equipment before starting the tests.
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|AV receiver (`avr`) and/or soundbar|Verify the audio output on the `HDMI`/`HDMI_ARC`/`SPDIF` ports, the audio format received (`PCM`, `DD`, `DDPLUS`, `MAT`, atmos), and audio level, mute, delay and output mode|test01, test17 - test22|
+|AV receiver (`avr`) or soundbar with `ARC`/`eARC` support|Verify `ARC` routing, the connected device capabilities and `SAD` (Sink only)|test15, test16|
+|External audio analyzer or AV receiver able to decode and report the stream format|Verify `MS12` `DAP` features (compression, dialogue enhancement, `DOLBY` volume, intelligent equalizer, volume leveller, bass enhancer, surround decoder/virtualizer, `DRC`, `MI` steering, graphic equalizer, `LE`) and `MS12` profiles|test03 - test14, test26|
+|Speakers or headphones|Verify the speaker port gain and the headphone connection status (Sink only)|test02, test19|
+|Speakers or headphones, or an AV receiver|Verify associated audio mixing, primary/secondary language and mixer levels|test23 - test25|
 
 ### Update Configuration Files
 
