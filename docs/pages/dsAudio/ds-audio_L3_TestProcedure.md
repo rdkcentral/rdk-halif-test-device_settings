@@ -4,7 +4,6 @@
 
 - [Acronyms, Terms and Abbreviations](#acronyms-terms-and-abbreviations)
 - [Setting Up Test Environment](#setting-up-test-environment)
-- [Required External Devices](#required-external-devices)
 - [Streams Required](#streams-required)
 - [Test Cases](#test-cases)
   - [dsAudio_L3_Runall_Sink.py](#dsaudio_l3_runall_sinkpy)
@@ -67,7 +66,7 @@
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
-## Required External Devices
+### Required External Devices
 
 Most `dsAudio` `L3` test cases require the tester to listen to or measure the audio output of the `DUT`. Arrange the following equipment before starting the tests.
 
