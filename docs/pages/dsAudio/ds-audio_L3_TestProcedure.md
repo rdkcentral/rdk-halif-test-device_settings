@@ -77,6 +77,7 @@ Most `dsAudio` `L3` test cases require the tester to listen to or measure the au
 |External audio analyzer or AV receiver able to decode and report the stream format|Verify `MS12` `DAP` features (compression, dialogue enhancement, `DOLBY` volume, intelligent equalizer, volume leveller, bass enhancer, surround decoder/virtualizer, `DRC`, `MI` steering, graphic equalizer, `LE`) and `MS12` profiles|test03 - test14, test26|
 |Speakers or headphones|Verify the speaker port gain and the headphone connection status (Sink only)|test02, test19|
 |Speakers or headphones, or an AV receiver|Verify associated audio mixing, primary/secondary language and mixer levels|test23 - test25|
+|TV/monitor connected to the `DUT`'s video output (Source only)|Provide the visible video reference needed to verify audio delay relative to video playback|test21|
 
 ### Update Configuration Files
 

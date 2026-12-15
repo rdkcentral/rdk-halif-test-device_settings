@@ -31,7 +31,7 @@ Arrange the following equipment before starting the `dsCompositeIn` `L3` tests (
 
 |Device|Used for|Test cases|
 |------|--------|----------|
-|Composite source device (for example a set-top box or media player or Sony DVD) with composite (RCA) cable|Connect/disconnect on each Composite port, change signal, status and video mode, and play the test stream|test1 - test5|
+|Composite source device (for example a set-top box or media player or DVD) with composite (RCA) cable|Connect/disconnect on each Composite port, change signal, status and video mode, and play the test stream|test1 - test5|
 |Video analyzer|Verify the scaled video coordinates and dimensions|test3|
 
 ### Update Configuration Files
