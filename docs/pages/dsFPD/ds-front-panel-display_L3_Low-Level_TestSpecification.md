@@ -26,6 +26,7 @@ This document describes the L3 Low Level Test Specification and Procedure Docume
 ### References
 
 - `High Level Test Specification` - [dsFrontPanelDevice High Level TestSpec](ds-front-panel-display_High-Level_TestSpec.md)
+- `External devices required for L3` - [Required External Devices](./ds-front-panel-display_L3_TestProcedure.md#required-external-devices)
 - `Interface header [4.0.0]` - [dsFPD HAL header](https://github.com/rdkcentral/rdk-halif-device_settings/blob/4.0.0/include/dsFPD.h)
 
 ## Level 3 Test Cases High Level Overview

@@ -30,6 +30,7 @@ This document describes the L3 Low Level Test Specification and Procedure Docume
 ### References
 
 - `High Level Test Specification` - [dsVideoPort High Level TestSpec](ds-video-port_High-Level_TestSpec.md)
+- `External devices required for L3 ` - [Required External Devices](./ds-video-port_L3_Test-Procedure.md#required-external-devices)
 - `Interface header` - [dsVideoPort HAL header](https://github.com/rdkcentral/rdk-halif-device_settings/tree/4.0.0/include/dsVideoPort.h)
 
 ## Level 3 Test Cases High Level Overview

@@ -30,6 +30,15 @@
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+Arrange the following equipment before starting the `dsVideoDevice` `L3` tests.
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|Display (TV/monitor) connected to the `DUT` that supports the tested frame rates|Observe the zoom mode, display frame rate and `FRF` mode while the stream plays|test1 - test4|
+|Video analyzer|Verify the applied zoom mode and display frame rate|test2, test3|
+
 ### Update Configuration Files
 
 #### Rack Configuration File

@@ -25,6 +25,10 @@
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+The `dsFPD` `L3` tests are verified by observing the front panel of the `DUT`. No additional external devices are required.
+
 ### Update Configuration Files
 
 #### Rack Configuration File

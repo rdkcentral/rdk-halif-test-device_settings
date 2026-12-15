@@ -24,6 +24,7 @@ This document describes the L3 Low Level Test Specification and Procedure Docume
 ### References
 
 - `High Level Test Specification` - [dsHost_TestSpecification.md](https://github.com/rdkcentral/rdk-halif-test-device_settings/blob/main/docs/pages/dsHost_TestSpecification.md)
+- `External devices required for L3 ` - [Required External Devices](./ds-host_L3_TestProcedure.md#required-external-devices)
 - `HAL Interface Header File` - [dsHost.h](https://github.com/rdkcentral/rdk-halif-device_settings/blob/main/include/dsHost.h)
 
 ## Level 3 Test Cases High Level Overview

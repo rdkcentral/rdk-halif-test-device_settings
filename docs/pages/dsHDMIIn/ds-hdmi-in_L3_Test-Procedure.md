@@ -39,6 +39,18 @@
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+Arrange the following equipment before starting the `dsHdmiIn` `L3` tests.
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|`HDMI` source device (for example a set-top box, media player or game console) with `HDMI` cables, one per `HDMI` input port|Connect/disconnect on each port, change signal, port status, video mode, `AVI`, `EDID` and `EDID` version tests, and play the test streams|test1 - test4, test6 - test15|
+|`HDMI` source with `ALLM` support (for example a game controller/console) on a 4K supported panel|Verify `ALLM` change and `ALLM` `EDID` support|test5, test14|
+|`HDMI` analyzer with EDID read/decode capability (for example Quantum Data M41h)|Verify the `AVI` info frame and the `ALLM` support flag in the `DUT`'s `EDID`|test7, test14|
+|Video analyzer|Verify the scaled video and zoom mode|test9, test10|
+|`HDMI` source with `VRR` support|Verify the `VRR` status and callback|test15|
+
 ### Update Configuration Files
 
 #### Rack Configuration File
