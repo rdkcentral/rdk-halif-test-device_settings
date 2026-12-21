@@ -51,7 +51,7 @@ Arrange the following equipment before starting the `dsVideoPort` `L3` tests (mo
 
 |Device|Used for|Test cases|
 |------|--------|----------|
-|TV/display connected to each supported video port, with the ability to power it off/on or unplug the `HDMI` cable (or an IP power switch)|Verify display connection, port enable/disable, `HDCP` callbacks and video content format callbacks|test1, test2, test5|
+|TV/display connected to each supported video port, with the ability to power it off/on or unplug the `HDMI` cable (or an IP power switch)|Verify display connection, port enable/disable, `HDCP` callbacks and video content format callbacks|test1-test9|
 |`AV`/`HDMI` analyzer|Verify the `HDCP` version, resolution (aspect ratio, `SS` mode, frame rate, scan mode), video content format/`HDR` mode, color depth and background color|test3, test4, test6 - test9|
 
 ### Update Configuration Files

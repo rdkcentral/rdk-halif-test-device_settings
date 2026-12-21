@@ -50,7 +50,7 @@ Arrange the following equipment before starting the `dsDisplay` `L3` tests (Sour
 
 |Device|Used for|Test cases|
 |------|--------|----------|
-|Pre-defined displays (TV/monitor) with `HDMI` cables|Connect/disconnect on each video port to verify display callbacks, `EDID`, `EDID` bytes and aspect ratio|test01 - test04|
+|Pre-defined displays (TV/monitor) with `HDMI` cables|Connect/disconnect on each video port to verify display callbacks, `EDID`, `EDID` bytes and aspect ratio|test01 - test07|
 |`HDMI` analyzer|Verify the `AVI` content type, `AVI` scan information and `ALLM` mode|test05 - test07|
 
 ### Update Configuration Files
