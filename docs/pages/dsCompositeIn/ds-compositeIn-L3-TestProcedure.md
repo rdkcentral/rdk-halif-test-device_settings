@@ -25,6 +25,15 @@
 
 To execute `HAL` `L3` Python test cases, need a Python environment. Follow these steps mentioned in [HPK Public Documentation](https://github.com/rdkcentral/rdk-hpk-documentation/blob/main/README.md)
 
+### Required External Devices
+
+Arrange the following equipment before starting the `dsCompositeIn` `L3` tests (Sink only).
+
+|Device|Used for|Test cases|
+|------|--------|----------|
+|Composite source device (for example a set-top box or media player or DVD) with composite (RCA) cable|Connect/disconnect on each Composite port, change signal, status and video mode, and play the test stream|test1 - test5|
+|Video analyzer|Verify the scaled video coordinates and dimensions|test3|
+
 ### Update Configuration Files
 
 #### Rack Configuration File

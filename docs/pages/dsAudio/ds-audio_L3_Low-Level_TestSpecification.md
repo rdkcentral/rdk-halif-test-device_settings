@@ -36,6 +36,7 @@ This document describes the L3 Test Procedure for the Device Settings Audio modu
 
 ## References
 
+- External devices required for L3: [Required External Devices](./ds-audio_L3_TestProcedure.md#required-external-devices)
 - dsAudio HAL Interface - [dsAudio.h](https://github.com/rdkcentral/rdk-halif-device_settings/blob/4.0.0/include/dsAudio.h)
 - High Level Test Specification - [ds-audio_High-Level_TestSpecification.md](./ds-audio_High-Level_TestSpecification.md)
 

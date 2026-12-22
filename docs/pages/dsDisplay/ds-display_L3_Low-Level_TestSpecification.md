@@ -28,6 +28,7 @@ This document describes the L3 Test Procedure for the Device Settings Display mo
 ### References
 
 - `Display Interface file` - [dsDisplay.h](https://github.com/rdkcentral/rdk-halif-device_settings/blob/4.0.0/include/dsDisplay.h)
+- `External devices required for L3` - [Required External Devices](./ds-display_L3_TestProcedure.md#required-external-devices)
 - `High Level Test Specification` - [ds-display_High-Level_TestSpecification.md](https://github.com/rdkcentral/rdk-halif-test-device_settings/blob/3.1.4/docs/pages/ds-display-high-Level_TestSpec.md)
 
 ## Level 3 Test Cases High Level Overview
