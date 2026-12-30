@@ -33,7 +33,7 @@ if [ -d "./build" ]; then
     make -C ./build PROJECT_NAME="Device Settings HAL Tests" PROJECT_VERSION=${PROJECT_VERSION}
 else
     echo "Cloning Common documentation generation"
-    git clone git@github.com:rdkcentral/hal-doxygen.git build
+    git clone https://github.com/rdkcentral/hal-doxygen.git build
     cd ./build
     git checkout ${HAL_GENERATOR_VERSION}
     cd ..
